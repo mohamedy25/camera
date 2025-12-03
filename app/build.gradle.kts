@@ -8,7 +8,7 @@ android {
 
     defaultConfig {
         applicationId = "com.example.camera"
-        minSdk = 30
+        minSdk = 36
         targetSdk = 35
         versionCode = 1
         versionName = "1.0"
