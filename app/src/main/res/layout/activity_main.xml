@@ -9,7 +9,7 @@
         android:id="@+id/button"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="cheeze" />
+        android:text="CHEEEEZE" />
 
     <EditText
         android:id="@+id/editTextText"
@@ -21,7 +21,7 @@
         android:id="@+id/editTextText2"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:hint="address" />
+        android:hint="Address" />
 
     <Spinner
         android:id="@+id/spinner2"
@@ -52,8 +52,6 @@
         android:id="@+id/button3"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="go" />
-
-
+        android:text="Go" />
 
 </LinearLayout>

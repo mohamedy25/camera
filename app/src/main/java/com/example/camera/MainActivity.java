@@ -4,11 +4,9 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.provider.MediaStore;
-import android.view.View;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
@@ -16,6 +14,7 @@ import android.widget.Spinner;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 
+import java.io.ByteArrayOutputStream;
 import java.util.ArrayList;
 
 public class MainActivity extends AppCompatActivity {
@@ -25,7 +24,7 @@ public class MainActivity extends AppCompatActivity {
     private Spinner ageSpinner;
     private RadioGroup genderGroup;
     private RadioButton male, female;
-    private ImageView pic;
+    private Bitmap capturedImage;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,12 +45,7 @@ public class MainActivity extends AppCompatActivity {
             ages.add(String.valueOf(i));
         }
 
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(
-                this,
-                android.R.layout.simple_spinner_item,
-                ages
-        );
-
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, ages);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         ageSpinner.setAdapter(adapter);
 
@@ -64,15 +58,22 @@ public class MainActivity extends AppCompatActivity {
             String name = nameTxt.getText().toString();
             String address = addressTxt.getText().toString();
             String age = ageSpinner.getSelectedItem().toString();
+            String gender = male.isChecked() ? "Male" : "Female";
 
-            String gender = "";
-            if (male.isChecked()) gender = "Male";
-            if (female.isChecked()) gender = "Female";
+            Intent intent = new Intent(MainActivity.this, photo.class);
+            intent.putExtra("name", name);
+            intent.putExtra("address", address);
+            intent.putExtra("age", age);
+            intent.putExtra("gender", gender);
 
-            System.out.println("Name: " + name);
-            System.out.println("Address: " + address);
-            System.out.println("Age: " + age);
-            System.out.println("Gender: " + gender);
+            if (capturedImage != null) {
+                ByteArrayOutputStream stream = new ByteArrayOutputStream();
+                capturedImage.compress(Bitmap.CompressFormat.PNG, 100, stream);
+                byte[] imageBytes = stream.toByteArray();
+                intent.putExtra("image", imageBytes);
+            }
+
+            startActivity(intent);
         });
     }
 
@@ -81,8 +82,7 @@ public class MainActivity extends AppCompatActivity {
         super.onActivityResult(requestCode, resultCode, data);
 
         if (requestCode == 0 && resultCode == RESULT_OK && data != null) {
-            Bitmap bitmap = (Bitmap) data.getExtras().get("data");
-            pic.setImageBitmap(bitmap);
+            capturedImage = (Bitmap) data.getExtras().get("data");
         }
     }
 }
